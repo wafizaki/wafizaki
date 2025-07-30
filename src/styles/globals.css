@@ -4,6 +4,11 @@
 @theme {
   /* Font configuration */
   --font-primary: 'Inter', system-ui, sans-serif;
+  --font-poppins: var(--font-poppins), 'Poppins', system-ui, sans-serif;
+
+  /* Font family utilities */
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-poppins), 'Poppins', system-ui, sans-serif;
 
   /* Primary color palette - converted to modern oklch format */
   --color-primary-50: oklch(0.97 0.024 213.79);
@@ -107,6 +112,35 @@
   .p {
     @apply font-primary text-sm md:text-base;
   }
+
+  /* Poppins font utilities */
+  .font-poppins {
+    font-family: var(--font-poppins);
+  }
+
+  .h0-poppins {
+    @apply font-poppins text-3xl font-bold md:text-5xl;
+  }
+
+  .h1-poppins {
+    @apply font-poppins text-2xl font-bold md:text-4xl;
+  }
+
+  .h2-poppins {
+    @apply font-poppins text-xl font-bold md:text-3xl;
+  }
+
+  .h3-poppins {
+    @apply font-poppins text-lg font-bold md:text-2xl;
+  }
+
+  .h4-poppins {
+    @apply font-poppins text-base font-bold md:text-lg;
+  }
+
+  .p-poppins {
+    @apply font-poppins text-sm md:text-base;
+  }
   /* #endregion  /**======== Typography =========== */
 
   .layout {
@@ -147,5 +181,11 @@
   .animated-underline:hover,
   .animated-underline:focus-visible {
     background-size: 0 2px, 100% 2px;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply bg-white/20 border-2 border-white shadow-lg  drop-shadow-lg rounded-lg p-4 backdrop-blur-md;
   }
 }

@@ -1,11 +1,26 @@
 import { Metadata } from 'next';
+import { Inter, Poppins } from 'next/font/google';
 import * as React from 'react';
 
+import 'aos/dist/aos.css';
 import '@/styles/globals.css';
 // !STARTERCONF This is for demo purposes, remove @/styles/colors.css import immediately
 import '@/styles/colors.css';
 
+import AosInitializer from '@/app/AosInitializer';
 import { siteConfig } from '@/constant/config';
+
+// Configure fonts
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',
+});
+
+const poppins = Poppins({
+  subsets: ['latin'],
+  weight: ['100', '200', '300', '400', '500', '600', '700', '800', '900'],
+  variable: '--font-poppins',
+});
 
 // !STARTERCONF Change these default meta
 // !STARTERCONF Look at @/constant/config to change them
@@ -55,8 +70,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html>
-      <body>{children}</body>
+    <html className={`${inter.variable} ${poppins.variable}`}>
+      <body>
+        <AosInitializer />
+        {children}
+      </body>
     </html>
   );
 }
