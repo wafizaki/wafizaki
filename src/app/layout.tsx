@@ -1,16 +1,13 @@
 import { Metadata } from 'next';
-import { Inter, Poppins } from 'next/font/google';
+import { Inter, Poppins, Space_Grotesk } from 'next/font/google';
 import * as React from 'react';
 
 import 'aos/dist/aos.css';
 import '@/styles/globals.css';
-// !STARTERCONF This is for demo purposes, remove @/styles/colors.css import immediately
-import '@/styles/colors.css';
 
 import AosInitializer from '@/app/AosInitializer';
 import { siteConfig } from '@/constant/config';
 
-// Configure fonts
 const inter = Inter({
   subsets: ['latin'],
   variable: '--font-inter',
@@ -22,8 +19,12 @@ const poppins = Poppins({
   variable: '--font-poppins',
 });
 
-// !STARTERCONF Change these default meta
-// !STARTERCONF Look at @/constant/config to change them
+const spaceGrotesk = Space_Grotesk({
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600', '700'],
+  variable: '--font-space-grotesk',
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
@@ -32,8 +33,6 @@ export const metadata: Metadata = {
   },
   description: siteConfig.description,
   robots: { index: true, follow: true },
-  // !STARTERCONF this is the default favicon, you can generate your own from https://realfavicongenerator.net/
-  // ! copy to /favicon folder
   icons: {
     icon: '/favicon/favicon.ico',
     shortcut: '/favicon/favicon-16x16.png',
@@ -54,14 +53,7 @@ export const metadata: Metadata = {
     title: siteConfig.title,
     description: siteConfig.description,
     images: [`${siteConfig.url}/images/og.jpg`],
-    // creator: '@th_clarence',
   },
-  // authors: [
-  //   {
-  //     name: 'Theodorus Clarence',
-  //     url: 'https://theodorusclarence.com',
-  //   },
-  // ],
 };
 
 export default function RootLayout({
@@ -70,8 +62,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html className={`${inter.variable} ${poppins.variable}`}>
-      <body>
+    <html
+      lang='en'
+      className={`${inter.variable} ${poppins.variable} ${spaceGrotesk.variable}`}
+    >
+      <body className='bg-[#090d1f] text-[#f0f4ff] antialiased'>
         <AosInitializer />
         {children}
       </body>
