@@ -1,5 +1,10 @@
 import { Metadata } from 'next';
-import { Inter, Poppins, Space_Grotesk } from 'next/font/google';
+import {
+  Inter,
+  JetBrains_Mono,
+  Poppins,
+  Space_Grotesk,
+} from 'next/font/google';
 import * as React from 'react';
 
 import 'aos/dist/aos.css';
@@ -23,6 +28,12 @@ const spaceGrotesk = Space_Grotesk({
   subsets: ['latin'],
   weight: ['300', '400', '500', '600', '700'],
   variable: '--font-space-grotesk',
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  variable: '--font-mono',
 });
 
 export const metadata: Metadata = {
@@ -64,9 +75,9 @@ export default function RootLayout({
   return (
     <html
       lang='en'
-      className={`${inter.variable} ${poppins.variable} ${spaceGrotesk.variable}`}
+      className={`${inter.variable} ${poppins.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
     >
-      <body className='bg-[#090d1f] text-[#f0f4ff] antialiased'>
+      <body className='bg-[#09090b] text-[#fafafa] antialiased'>
         <AosInitializer />
         {children}
       </body>

@@ -1,152 +1,215 @@
 'use client';
+
+import { Code2, Database, Layers3 } from 'lucide-react';
 import Image from 'next/image';
 import React from 'react';
 
-const techStack = [
-  'React',
-  'Next.js',
-  'TypeScript',
-  'Tailwind CSS',
-  'Node.js',
-  'Python',
-  'PostgreSQL',
+const stackGroups = [
+  {
+    icon: Code2,
+    category: 'Frontend & UI',
+    items: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS'],
+  },
+  {
+    icon: Database,
+    category: 'Backend & Databases',
+    items: [
+      'Java',
+      'Spring Boot',
+      'Spring',
+      'Node.js',
+      'Oracle',
+      'PostgreSQL',
+      'Python',
+      'SSO / RBAC',
+    ],
+  },
+  {
+    icon: Layers3,
+    category: '3D, GIS & R&D',
+    items: ['Leaflet', 'React Three Fiber', 'GIS Mapping', 'Game Dev'],
+  },
+];
+
+const proofMetrics = [
+  {
+    value: '7+',
+    label: 'Systems Shipped',
+    detail: 'Enterprise ticketing, GIS, ERP & SSO',
+  },
+  {
+    value: '3+ yrs',
+    label: 'Engineering Experience',
+    detail: 'Full-stack web, APIs & databases',
+  },
+  {
+    value: '5',
+    label: 'Industry Domains',
+    detail: 'Energy/LNG, GIS, ERP, IoT & Healthcare',
+  },
 ];
 
 const ProfileSection = () => {
   return (
-    <section id='about' className='relative py-32 overflow-hidden bg-[#0f1629]'>
-      {/* ---- Orbs ---- */}
-      <div
-        aria-hidden='true'
-        className='orb orb-indigo absolute top-0 right-0 w-[400px] h-[400px] opacity-20'
-      />
-      <div
-        aria-hidden='true'
-        className='orb orb-teal absolute bottom-0 left-0 w-[350px] h-[350px] opacity-15'
-      />
-
-      {/* ---- Thin top line ---- */}
-      <div className='absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#6366f1]/40 to-transparent' />
-
-      <div className='layout relative z-10'>
-        <div className='grid grid-cols-1 lg:grid-cols-2 gap-16 items-center'>
-          {/* ---- Left: Image ---- */}
-          <div
-            data-aos='fade-right'
-            data-aos-duration='800'
-            className='relative flex justify-center'
+    <section
+      id='about'
+      className='relative py-20 md:py-24 bg-[#09090b] border-t border-white/[0.06]'
+    >
+      <div className='layout'>
+        {/* Section header */}
+        <div className='flex flex-col gap-3 mb-10'>
+          <span className='mono-label'>
+            <span className='text-emerald-400'>01</span>
+            <span>/</span>
+            <span>About</span>
+          </span>
+          <h2
+            className='text-3xl md:text-4xl font-bold tracking-tight text-zinc-50'
+            style={{ fontFamily: 'var(--font-space-grotesk)' }}
           >
-            {/* Outer glow ring */}
-            <div className='relative'>
-              <div
-                className='absolute inset-0 rounded-full blur-2xl opacity-40'
-                style={{
-                  background:
-                    'radial-gradient(circle, rgba(99,102,241,0.6) 0%, rgba(45,212,191,0.3) 60%, transparent 80%)',
-                }}
+            Building full-stack systems that scale cleanly.
+          </h2>
+        </div>
+
+        {/* 12-col Bento Grid */}
+        <div className='grid grid-cols-1 md:grid-cols-12 gap-4'>
+          {/* Tile 1: Clean Portrait Frame */}
+          <div className='md:col-span-4 bento-card overflow-hidden flex flex-col justify-between min-h-[340px]'>
+            <div className='relative flex-1 min-h-[270px] bg-gradient-to-b from-zinc-900 to-[#0d0d10]'>
+              <Image
+                src='/images/wafi-nobg.png'
+                alt='Wafi Zaki — Software Engineer'
+                fill
+                className='object-cover object-top'
+                sizes='(max-width: 768px) 100vw, 380px'
               />
-              {/* Spinning border */}
-              <div
-                className='absolute -inset-2 rounded-full animate-spin-slow pointer-events-none'
-                style={{
-                  background:
-                    'conic-gradient(from 0deg, #6366f1, #2dd4bf, transparent, #6366f1)',
-                  padding: '1px',
-                  borderRadius: '9999px',
-                  opacity: 0.6,
-                }}
-              />
-              {/* Photo container */}
-              <div className='relative w-72 h-72 md:w-80 md:h-80 rounded-full overflow-hidden border-2 border-white/10'>
-                <Image
-                  src='/images/wafi-nobg.png'
-                  alt='Wafi Zaki — Frontend Engineer'
-                  fill
-                  className='object-cover object-top scale-110'
-                  sizes='(max-width: 768px) 288px, 320px'
-                />
+            </div>
+            <div className='flex items-center justify-between border-t border-white/[0.07] bg-[#111114] px-4 py-3'>
+              <div>
+                <p className='text-sm font-semibold text-zinc-100'>Wafi Zaki</p>
+                <p className='text-xs text-zinc-500'>Software Engineer</p>
               </div>
+              <span className='font-mono-code text-[11px] rounded-md border border-white/10 bg-white/[0.03] px-2 py-0.5 text-zinc-400'>
+                ITS · ID
+              </span>
             </div>
           </div>
 
-          {/* ---- Right: Bio ---- */}
-          <div className='flex flex-col gap-6'>
-            <div data-aos='fade-left' data-aos-duration='600'>
-              <span className='section-label'>About Me</span>
-            </div>
-
-            <h2
-              data-aos='fade-left'
-              data-aos-duration='700'
-              data-aos-delay='100'
-              className='display-md text-[#f0f4ff]'
-            >
-              Building interfaces that{' '}
-              <span className='glow-text'>feel alive</span>
-            </h2>
-
-            <div
-              data-aos='fade-left'
-              data-aos-duration='700'
-              data-aos-delay='200'
-              className='space-y-4 text-[#94a3b8] leading-relaxed'
-            >
-              <p>
-                I&apos;m a software engineer with a deep love for the{' '}
-                <span className='text-[#818cf8] font-semibold'>front-end</span>.
-                I bring ideas to life by building clean, engaging, and
-                responsive web applications with{' '}
-                <span className='text-[#818cf8] font-semibold'>React</span> and{' '}
-                <span className='text-[#818cf8] font-semibold'>Next.js</span>.
-              </p>
-              <p>
-                While my core focus is creating exceptional user interfaces, my
-                curiosity often leads me to explore the data-driven world of{' '}
-                <span className='text-[#2dd4bf] font-semibold'>
-                  machine learning
+          {/* Tile 2: Bio & Engineering Philosophy */}
+          <div className='md:col-span-5 bento-card p-6 flex flex-col justify-between gap-6'>
+            <div className='space-y-4'>
+              <span className='font-mono-code text-[11px] uppercase tracking-wider text-zinc-500'>
+                Engineering Profile
+              </span>
+              <p className='text-sm md:text-base text-zinc-300 leading-relaxed'>
+                I&apos;m a{' '}
+                <span className='text-zinc-50 font-medium'>
+                  Software Engineer
+                </span>{' '}
+                working across the full stack — pairing responsive interfaces in{' '}
+                <span className='text-indigo-300 font-medium'>React</span> and{' '}
+                <span className='text-indigo-300 font-medium'>Next.js</span>{' '}
+                with enterprise backends in{' '}
+                <span className='text-emerald-300 font-medium'>
+                  Java (Spring / Spring Boot)
                 </span>
+                , <span className='text-emerald-300 font-medium'>Oracle</span>,
+                and{' '}
+                <span className='text-emerald-300 font-medium'>PostgreSQL</span>
                 .
               </p>
+              <p className='text-sm md:text-base text-zinc-400 leading-relaxed'>
+                From IT ticketing and project management backends at Badak LNG
+                to interactive 3D plantation mapping, IoT dashboards, ERP
+                modules, and SSO portals, I care about clean architecture,
+                reliable data flows, and thoughtful UX — alongside exploring
+                machine learning and game development.
+              </p>
             </div>
 
-            {/* Tech stack */}
-            <div
-              data-aos='fade-left'
-              data-aos-duration='700'
-              data-aos-delay='300'
-              className='flex flex-col gap-3'
-            >
-              <span className='text-xs font-semibold text-[#475569] uppercase tracking-widest'>
-                Tech Stack
+            <div className='flex flex-wrap items-center gap-2 pt-4 border-t border-white/[0.07]'>
+              <span className='font-mono-code text-[11px] text-zinc-500 mr-1'>
+                Focus:
               </span>
-              <div className='flex flex-wrap gap-2'>
-                {techStack.map((tech) => (
-                  <span key={tech} className='tag'>
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            {/* Stats row */}
-            <div
-              data-aos='fade-left'
-              data-aos-duration='700'
-              data-aos-delay='400'
-              className='grid grid-cols-3 gap-4 pt-4 border-t border-white/5'
-            >
               {[
-                { value: '5+', label: 'Projects Shipped' },
-                { value: '3+', label: 'Years Coding' },
-                { value: '∞', label: 'Curiosity' },
-              ].map((stat) => (
-                <div key={stat.label} className='flex flex-col gap-1'>
-                  <span className='text-2xl font-bold glow-text'>
-                    {stat.value}
-                  </span>
-                  <span className='text-xs text-[#475569]'>{stat.label}</span>
+                'Full-Stack Systems',
+                'Backend & DBs',
+                'UI Architecture',
+                'Spatial Web',
+              ].map((item) => (
+                <span
+                  key={item}
+                  className='text-[11px] font-medium rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 text-zinc-300'
+                >
+                  {item}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          {/* Tile 3: Concrete Proof Metrics */}
+          <div className='md:col-span-3 bento-card p-6 flex flex-col justify-between gap-4'>
+            <span className='font-mono-code text-[11px] uppercase tracking-wider text-zinc-500'>
+              Track Record
+            </span>
+            <div className='flex flex-col gap-4 my-auto'>
+              {proofMetrics.map((metric) => (
+                <div
+                  key={metric.label}
+                  className='rounded-xl border border-white/[0.06] bg-white/[0.02] p-3.5'
+                >
+                  <div
+                    className='text-2xl font-bold text-zinc-50'
+                    style={{ fontFamily: 'var(--font-space-grotesk)' }}
+                  >
+                    {metric.value}
+                  </div>
+                  <div className='text-xs font-medium text-zinc-200 mt-0.5'>
+                    {metric.label}
+                  </div>
+                  <div className='text-[11px] text-zinc-500 mt-0.5'>
+                    {metric.detail}
+                  </div>
                 </div>
               ))}
+            </div>
+          </div>
+
+          {/* Tile 4: Grouped Tech Stack Matrix */}
+          <div className='md:col-span-12 bento-card p-6'>
+            <div className='flex items-center justify-between mb-4'>
+              <span className='font-mono-code text-[11px] uppercase tracking-wider text-zinc-500'>
+                Technical Stack
+              </span>
+              <span className='font-mono-code text-[11px] text-zinc-600'>
+                Production &amp; R&amp;D
+              </span>
+            </div>
+            <div className='grid grid-cols-1 md:grid-cols-3 gap-4'>
+              {stackGroups.map((group) => {
+                const Icon = group.icon;
+                return (
+                  <div
+                    key={group.category}
+                    className='rounded-xl border border-white/[0.06] bg-white/[0.02] p-4 flex flex-col gap-3'
+                  >
+                    <div className='flex items-center gap-2 text-xs font-semibold text-zinc-200'>
+                      <Icon className='h-4 w-4 text-emerald-400' />
+                      <span>{group.category}</span>
+                    </div>
+                    <div className='flex flex-wrap gap-1.5'>
+                      {group.items.map((tech) => (
+                        <span
+                          key={tech}
+                          className='font-mono-code text-[11px] rounded-md border border-white/10 bg-[#09090b] px-2.5 py-1 text-zinc-300'
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
